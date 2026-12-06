@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Administrator gallery for Triple GMK Ink."
+  >
+  <title>Manage Our Work | Triple GMK Ink</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    .admin-page {
+      min-height: 100vh;
+      padding: 132px 6% 72px;
+      color: #f6f2e8;
+      background: #121212;
+    }
+
+    .admin-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .admin-heading {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .admin-heading h1 {
+      margin: 0 0 12px;
+      color: #f6f2e8;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 6vw, 58px);
+    }
+
+    .admin-heading p,
+    .admin-status {
+      color: #dedbd2;
+      line-height: 1.6;
+    }
+
+    .upload-panel {
+      max-width: 680px;
+      margin: 0 auto 36px;
+      padding: 22px;
+      background: #1b1a17;
+      border: 1px solid rgb(212 175 55 / 35%);
+    }
+
+    .upload-panel label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .upload-panel input {
+      display: block;
+      width: 100%;
+      margin-bottom: 14px;
+      color: #f6f2e8;
+    }
+
+    .admin-button {
+      min-height: 42px;
+      padding: 9px 16px;
+      color: #17130b;
+      background: #d4af37;
+      border: 0;
+      border-radius: 4px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-button:hover {
+      background: #f0d58d;
+    }
+
+    .admin-button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    .delete-button {
+      width: 100%;
+      color: #fff;
+      background: #7c302b;
+    }
+
+    .delete-button:hover {
+      background: #9a3b34;
+    }
+
+    .admin-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 28px;
+    }
+
+    .admin-status {
+      min-height: 24px;
+      margin: 12px 0 0;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .admin-card {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      background: #1b1a17;
+      border: 1px solid rgb(212 175 55 / 22%);
+    }
+
+    .admin-card img,
+    .admin-card video,
+    .admin-placeholder {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #26231d;
+      object-fit: cover;
+    }
+
+    .admin-card figcaption {
+      padding: 12px 14px;
+      color: #d4af37;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-card .delete-button {
+      width: calc(100% - 28px);
+      margin: 0 14px 14px;
+    }
+
+    .admin-placeholder {
+      display: grid;
+      place-items: center;
+      color: #bdb8ad;
+      font-size: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .admin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .admin-page {
+        padding: 146px 5% 54px;
+      }
+
+      .admin-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .admin-actions {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="brand" aria-label="Triple GMK Ink">
+      <img src="images/triple-gmk-logo.jpg" alt="">
+      <span>Triple GMK Ink</span>
+    </div>
+
+    <nav aria-label="Admin navigation">
+      <a href="our-work.html">Public Our Work</a>
+      <a href="admin-work.html" aria-current="page">Admin Our Work</a>
+      <a href="index.html#home">Homepage</a>
+    </nav>
+  </header>
+
+  <main class="admin-page">
+    <div class="admin-inner">
+      <section class="admin-heading">
+        <h1>Manage Our Work</h1>
+        <p>Upload, view and delete gallery pictures or videos.</p>
+      </section>
+
+      <section class="upload-panel" aria-label="Upload gallery media">
+        <form id="uploadForm">
+          <label for="mediaFile">Choose a picture or video</label>
+          <input
+            id="mediaFile"
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mov,image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
+            required
+          >
+          <button id="uploadButton" class="admin-button" type="submit">
+            Upload to gallery
+          </button>
+          <p id="uploadStatus" class="admin-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="admin-actions">
+        <button id="refreshButton" class="admin-button" type="button">
+          Refresh gallery
+        </button>
+        <button id="signOutButton" class="admin-button" type="button">
+          Sign out
+        </button>
+      </div>
+
+      <p id="galleryStatus" class="admin-status" role="status" aria-live="polite"></p>
+
+      <section
+        id="adminGrid"
+        class="admin-grid"
+        aria-label="Admin gallery"
+      ></section>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://sohiyaqyyllautdtypph.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_B0wtejOqyuk82B2U2JE2Rg_e00e5G0o";
+
+    const GALLERY_BUCKET = "gallery-videos";
+    const MAX_GALLERY_ITEMS = 50;
+
+    const adminGrid = document.getElementById("adminGrid");
+    const galleryStatus = document.getElementById("galleryStatus");
+    const uploadForm = document.getElementById("uploadForm");
+    const mediaFileInput = document.getElementById("mediaFile");
+    const uploadButton = document.getElementById("uploadButton");
+    const uploadStatus = document.getElementById("uploadStatus");
+    const refreshButton = document.getElementById("refreshButton");
+    const signOutButton = document.getElementById("signOutButton");
+
+    let supabaseClient = null;
+    let currentFiles = [];
+    let adminVerified = false;
+
+    async function isAdmin() {
+      if (!supabaseClient) return false;
+
+      try {
+        const { data: sessionData, error: sessionError } =
+          await supabaseClient.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+          return false;
+        }
+
+        const { error: userError } =
+          await supabaseClient.auth.getUser();
+
+        if (userError) return false;
+
+        const { data, error } =
+          await supabaseClient.rpc("is_gallery_admin");
+
+        if (error) {
+          console.error("Administrator verification failed:", error);
+          return false;
+        }
+
+        return data === true;
+      } catch (error) {
+        console.error("Administrator verification failed:", error);
+        return false;
+      }
+    }
+
+    function returnToSignIn() {
+      window.location.replace("admin.html");
+    }
+
+    function makeMediaCard(file, index) {
+      const extension = file.name.split(".").pop().toLowerCase();
+      const mimeType = file.metadata?.mimetype || "";
+      const videoExtensions = new Set(["mp4", "webm", "mov"]);
+      const imageExtensions = new Set(["jpg", "jpeg", "png", "webp", "gif"]);
+
+      const isVideo =
+        mimeType.startsWith("video/") || videoExtensions.has(extension);
+
+      const isImage =
+        mimeType.startsWith("image/") || imageExtensions.has(extension);
+
+      if (!isVideo && !isImage) return null;
+
+      const figure = document.createElement("figure");
+      figure.className = "admin-card";
+
+      const { data } = supabaseClient.storage
+        .from(GALLERY_BUCKET)
+        .getPublicUrl(file.name);
+
+      let media;
+
+      if (isVideo) {
+        media = document.createElement("video");
+        media.controls = true;
+        media.preload = "metadata";
+        media.playsInline = true;
+      } else {
+        media = document.createElement("img");
+        media.loading = "lazy";
+        media.alt = `Studio work ${index + 1}`;
+      }
+
+      media.src = data.publicUrl;
+
+      const caption = document.createElement("figcaption");
+      caption.textContent = file.name;
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "admin-button delete-button";
+      deleteButton.textContent = "Delete";
+      deleteButton.dataset.filePath = file.name;
+      deleteButton.setAttribute("aria-label", `Delete ${file.name}`);
+
+      figure.append(media, caption, deleteButton);
+
+      return figure;
+    }
+
+    function makeEmptyCard(number) {
+      const figure = document.createElement("figure");
+      figure.className = "admin-card";
+
+      const placeholder = document.createElement("div");
+      placeholder.className = "admin-placeholder";
+      placeholder.textContent =
+        `Empty space ${String(number).padStart(2, "0")}`;
+
+      figure.appendChild(placeholder);
+
+      return figure;
+    }
+
+    async function loadGallery() {
+      if (!supabaseClient || !adminVerified) return;
+
+      galleryStatus.textContent = "Loading gallery…";
+      adminGrid.replaceChildren();
+      refreshButton.disabled = true;
+
+      try {
+        const { data: files, error } = await supabaseClient.storage
+          .from(GALLERY_BUCKET)
+          .list("", {
+            limit: 1000,
+            sortBy: { column: "name", order: "desc" }
+          });
+
+        if (error) {
+          galleryStatus.textContent =
+            "Could not load the gallery. Check the bucket and its access policies.";
+          return;
+        }
+
+        currentFiles = (files || []).filter((file) => file.id !== null);
+
+        const supportedFiles = currentFiles.filter((file) => {
+          const extension = file.name.split(".").pop().toLowerCase();
+          const mimeType = file.metadata?.mimetype || "";
+
+          return (
+            mimeType.startsWith("image/") ||
+            mimeType.startsWith("video/") ||
+            [
+              "jpg", "jpeg", "png", "webp", "gif",
+              "mp4", "webm", "mov"
+            ].includes(extension)
+          );
+        });
+
+        const visibleFiles = supportedFiles.slice(0, MAX_GALLERY_ITEMS);
+
+        visibleFiles.forEach((file, index) => {
+          const card = makeMediaCard(file, index);
+          if (card) adminGrid.appendChild(card);
+        });
+
+        for (
+          let number = visibleFiles.length + 1;
+          number <= MAX_GALLERY_ITEMS;
+          number += 1
+        ) {
+          adminGrid.appendChild(makeEmptyCard(number));
+        }
+
+        galleryStatus.textContent =
+          `${visibleFiles.length} of ${MAX_GALLERY_ITEMS} gallery spaces are in use.`;
+
+      } catch {
+        galleryStatus.textContent =
+          "Could not load the gallery. Please try again.";
+
+      } finally {
+        refreshButton.disabled = false;
+      }
+    }
+
+    async function startAdminPage() {
+      if (!window.supabase?.createClient) {
+        galleryStatus.textContent =
+          "The sign-in service could not load.";
+        return;
+      }
+
+      supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+      );
+
+      const authorised = await isAdmin();
+
+      if (!authorised) {
+        returnToSignIn();
+        return;
+      }
+
+      adminVerified = true;
+
+      await loadGallery();
+
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_OUT" || !session) {
+          adminVerified = false;
+          returnToSignIn();
+        }
+      });
+    }
+
+    uploadForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const file = mediaFileInput.files?.[0];
+
+      if (!file || !supabaseClient) return;
+
+      const authorised = await isAdmin();
+
+      if (!authorised) {
+        adminVerified = false;
+        returnToSignIn();
+        return;
+      }
+
+      if (currentFiles.length >= MAX_GALLERY_ITEMS) {
+        uploadStatus.textContent =
+          "All 50 gallery spaces are in use. Delete a file before uploading another.";
+        return;
+      }
+
+      const allowedTypes = new Set([
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif",
+        "video/mp4",
+        "video/webm",
+        "video/quicktime"
+      ]);
+
+      if (!allowedTypes.has(file.type)) {
+        uploadStatus.textContent =
+          "Choose a JPG, PNG, WebP, GIF, MP4, WebM or MOV file.";
+        return;
+      }
+
+      uploadButton.disabled = true;
+      uploadStatus.textContent = "Uploading…";
+
+      try {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+        const filePath =
+          `${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
+
+        const { error } = await supabaseClient.storage
+          .from(GALLERY_BUCKET)
+          .upload(filePath, file, {
+            upsert: false,
+            contentType: file.type
+          });
+
+        if (error) {
+          uploadStatus.textContent =
+            "Upload failed. Check the bucket and its upload policy.";
+          return;
+        }
+
+        mediaFileInput.value = "";
+        uploadStatus.textContent = "Upload complete.";
+
+        await loadGallery();
+
+      } catch {
+        uploadStatus.textContent =
+          "Upload failed. Please try again.";
+
+      } finally {
+        uploadButton.disabled = false;
+      }
+    });
+
+    adminGrid.addEventListener("click", async (event) => {
+      const button = event.target.closest("button[data-file-path]");
+
+      if (!button || !supabaseClient) return;
+
+      const authorised = await isAdmin();
+
+      if (!authorised) {
+        adminVerified = false;
+        returnToSignIn();
+        return;
+      }
+
+      const filePath = button.dataset.filePath;
+
+      if (!window.confirm(`Delete "${filePath}"? This cannot be undone.`)) {
+        return;
+      }
+
+      button.disabled = true;
+      galleryStatus.textContent = "Deleting file…";
+
+      try {
+        const { error } = await supabaseClient.storage
+          .from(GALLERY_BUCKET)
+          .remove([filePath]);
+
+        if (error) {
+          galleryStatus.textContent =
+            "Delete failed. Check the bucket's delete policy.";
+          button.disabled = false;
+          return;
+        }
+
+        await loadGallery();
+
+      } catch {
+        galleryStatus.textContent =
+          "Delete failed. Please try again.";
+        button.disabled = false;
+      }
+    });
+
+    refreshButton.addEventListener("click", async () => {
+      const authorised = await isAdmin();
+
+      if (!authorised) {
+        adminVerified = false;
+        returnToSignIn();
+        return;
+      }
+
+      await loadGallery();
+    });
+
+    signOutButton.addEventListener("click", async () => {
+      if (!supabaseClient) return;
+
+      await supabaseClient.auth.signOut();
+      returnToSignIn();
+    });
+
+    startAdminPage();
+  </script>
+</body>
+</html>

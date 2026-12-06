@@ -1,0 +1,783 @@
+:root {
+  --blue-deep: #164c69;
+  --blue: #216f94;
+  --blue-light: #e8f4f9;
+  --blue-mid: #b9deed;
+  --aqua: #69d1ed;
+  --white: #ffffff;
+  --text: #17394c;
+  --muted: #e1edf2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  background: var(--blue-light);
+}
+
+body {
+  margin: 0;
+  background: var(--blue-light);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+/* Top navigation */
+.site-header {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 6%;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 24%);
+  background: rgb(27 103 139 / 96%);
+  box-shadow: 0 4px 18px rgb(11 54 77 / 16%);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  width: 54px;
+  height: 54px;
+  padding: 3px;
+  border: 2px solid var(--aqua);
+  border-radius: 50%;
+  background: var(--white);
+  object-fit: contain;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 24px;
+}
+
+.site-header nav a {
+  padding: 10px 0;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 160ms ease, text-shadow 160ms ease;
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+  color: var(--aqua);
+  text-shadow: 0 0 12px rgb(105 209 237 / 40%);
+}
+
+/* Image sections run directly into one another, with no divider or gap */
+.image-section {
+  position: relative;
+  display: flex;
+  min-height: 86vh;
+  min-height: 86svh;
+  align-items: center;
+  overflow: hidden;
+  margin: 0;
+  padding: 130px 9% 76px;
+  border: 0;
+  background: var(--blue-deep);
+  isolation: isolate;
+  scroll-margin-top: 82px;
+}
+
+.section-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.image-section::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(8 47 70 / 82%) 0%,
+      rgb(12 61 87 / 64%) 44%,
+      rgb(12 61 87 / 24%) 100%
+    );
+  content: "";
+}
+
+.section-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 680px);
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--aqua);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.image-section h1,
+.image-section h2,
+.contact-section h2 {
+  margin: 0 0 20px;
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 700;
+  line-height: 1.04;
+  text-shadow: 0 2px 18px rgb(5 35 52 / 38%);
+}
+
+.image-section h2,
+.contact-section h2 {
+  font-size: clamp(38px, 5vw, 62px);
+}
+
+.section-content > p:not(.eyebrow),
+.service-list {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.8;
+  text-shadow: 0 1px 8px rgb(5 35 52 / 40%);
+}
+
+/* Bright, visible calls to action */
+.button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 13px 21px;
+  border: 2px solid var(--aqua);
+  border-radius: 4px;
+  background: var(--aqua);
+  box-shadow: 0 5px 18px rgb(5 35 52 / 24%);
+  color: #123b52;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+  background: var(--white);
+  border-color: var(--white);
+  box-shadow: 0 8px 22px rgb(5 35 52 / 30%);
+  color: var(--blue-deep);
+}
+
+/* The studio section has a slightly warmer blue treatment */
+.studio-section::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgb(18 65 88 / 84%) 0%,
+      rgb(29 91 115 / 64%) 48%,
+      rgb(14 54 77 / 26%) 100%
+    );
+}
+
+.studio-section .section-content {
+  padding: 28px 30px;
+  border-left: 3px solid var(--aqua);
+  background: rgb(18 65 88 / 32%);
+}
+
+.service-list {
+  padding-left: 22px;
+}
+
+.service-list li {
+  padding: 3px 0;
+}
+
+/* Contact area */
+.contact-section {
+  display: flex;
+  min-height: 58vh;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 85px 8%;
+  border: 0;
+  background: var(--blue-light);
+  color: var(--text);
+  text-align: center;
+  scroll-margin-top: 82px;
+}
+
+.contact-section .section-content {
+  margin: 0 auto;
+}
+
+.contact-section .eyebrow {
+  color: var(--blue);
+}
+
+.contact-section h2 {
+  color: var(--blue-deep);
+  text-shadow: none;
+}
+
+.contact-section .section-content > p:not(.eyebrow) {
+  margin-right: auto;
+  margin-left: auto;
+  color: #365b70;
+  text-shadow: none;
+}
+
+.contact-section .section-content > p a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration-color: var(--aqua);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.contact-section .section-content > p a:hover {
+  color: var(--blue-deep);
+}
+
+/* Footer */
+.site-footer {
+  margin: 0;
+  padding: 38px 20px 24px;
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 24%);
+  background: #1b678b;
+  color: var(--white);
+  text-align: center;
+}
+
+.footer-brand {
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-footer p {
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.site-footer address {
+  margin: 16px 0;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.site-footer a:not(.footer-brand) {
+  color: var(--aqua);
+  font-weight: 700;
+  text-decoration-color: var(--aqua);
+  text-underline-offset: 4px;
+}
+
+.site-footer a:hover {
+  color: var(--white);
+}
+
+.copyright {
+  margin-top: 24px !important;
+  color: #d0e5ee;
+  font-size: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: 4px;
+}
+
+/* Mobile layout */
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 122px;
+  }
+
+  .site-header {
+    min-height: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 16px;
+    padding: 8px 16px 10px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .site-header nav {
+    width: 100%;
+    justify-content: center;
+    gap: 0 18px;
+  }
+
+  .site-header nav a {
+    padding: 7px 0;
+    font-size: 10px;
+  }
+
+  .image-section {
+    min-height: 78vh;
+    min-height: 78svh;
+    padding: 150px 7% 54px;
+    scroll-margin-top: 120px;
+  }
+
+  .image-section::after {
+    background: linear-gradient(
+      90deg,
+      rgb(8 47 70 / 80%) 0%,
+      rgb(12 61 87 / 55%) 100%
+    );
+  }
+
+  .image-section h1 {
+    font-size: clamp(40px, 12vw, 58px);
+  }
+
+  .image-section h2,
+  .contact-section h2 {
+    font-size: clamp(36px, 10vw, 50px);
+  }
+
+  .studio-section .section-content {
+    padding: 22px;
+  }
+
+  .contact-section {
+    min-height: 52vh;
+    padding: 72px 7%;
+    scroll-margin-top: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Triple GMK Ink — charcoal and warm gold palette */
+:root {
+  --ink: #121212;
+  --cream: #f6f2e8;
+  --gold: #d4af37;
+  --muted: #dedbd2;
+}
+
+html,
+body {
+  background: #121212;
+  color: var(--cream);
+}
+
+.site-header {
+  background: rgb(18 18 18 / 96%);
+  border-bottom-color: rgb(212 175 55 / 35%);
+}
+
+.brand {
+  color: var(--cream);
+}
+
+.brand img {
+  border-color: var(--gold);
+}
+
+.site-header nav a {
+  color: var(--cream);
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+  color: var(--gold);
+  text-shadow: 0 0 12px rgb(212 175 55 / 30%);
+}
+
+.image-section {
+  margin: 0;
+  border: 0;
+  background: #121212;
+}
+
+.image-section + .image-section {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.image-section::after {
+  background: linear-gradient(
+    90deg,
+    rgb(10 10 10 / 84%) 0%,
+    rgb(10 10 10 / 62%) 44%,
+    rgb(10 10 10 / 22%) 100%
+  );
+}
+
+.eyebrow {
+  color: var(--gold);
+}
+
+.image-section h1,
+.image-section h2,
+.contact-section h2 {
+  color: var(--cream);
+}
+
+.section-content > p:not(.eyebrow),
+.service-list {
+  color: var(--muted);
+}
+
+.button {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #121212;
+}
+
+.button:hover,
+.button:focus-visible {
+  border-color: var(--gold);
+  background: transparent;
+  color: var(--gold);
+}
+
+.studio-section::after {
+  background: linear-gradient(
+    90deg,
+    rgb(18 16 12 / 88%) 0%,
+    rgb(35 29 17 / 66%) 48%,
+    rgb(12 12 12 / 28%) 100%
+  );
+}
+
+.studio-section .section-content {
+  border-left-color: var(--gold);
+  background: rgb(18 18 18 / 35%);
+}
+
+.contact-section {
+  border: 0;
+  background: #1b1a17;
+  color: var(--cream);
+}
+
+.contact-section .eyebrow,
+.contact-section .section-content > p a {
+  color: var(--gold);
+}
+
+.contact-section h2 {
+  color: var(--cream);
+}
+
+.contact-section .section-content > p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.site-footer {
+  border: 0;
+  border-top: 1px solid rgb(212 175 55 / 35%);
+  background: #121212;
+  color: var(--muted);
+}
+
+.footer-brand,
+.site-footer a:not(.footer-brand) {
+  color: var(--gold);
+}
+
+.copyright {
+  color: #b6b1a5;
+}
+
+:focus-visible {
+  outline-color: var(--gold);
+}
+
+/* Final professional polish */
+:root {
+  --charcoal: #121212;
+  --charcoal-soft: #1b1a17;
+  --gold: #d4af37;
+  --gold-light: #f0d77b;
+  --cream: #f6f2e8;
+  --muted: #dedbd2;
+}
+
+/* Smoother page finish */
+html {
+  scroll-behavior: smooth;
+  background: var(--charcoal);
+}
+
+body {
+  background: var(--charcoal);
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Refined fixed header and clickable navigation */
+.site-header {
+  min-height: 78px;
+  padding-inline: clamp(18px, 6vw, 88px);
+  border-bottom: 1px solid rgb(212 175 55 / 24%);
+  background: rgb(18 18 18 / 94%);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 22%);
+}
+
+.brand {
+  letter-spacing: 0.02em;
+}
+
+.site-header nav {
+  gap: 8px clamp(14px, 2vw, 26px);
+}
+
+.site-header nav a {
+  position: relative;
+  padding: 12px 0;
+  color: #eee9dd;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.site-header nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--gold);
+  content: "";
+  transition: transform 180ms ease;
+}
+
+.site-header nav a:hover::after,
+.site-header nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+  color: var(--gold-light);
+  text-shadow: none;
+}
+
+/* Make the portfolio link stand out subtly when added to the nav */
+.site-header nav a[aria-current="page"] {
+  color: var(--gold);
+}
+
+.site-header nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+
+
+/* Give a future login link a clear, polished treatment */
+.site-header nav a[href*="login"],
+.site-header nav a[href*="log-in"] {
+  padding: 10px 15px;
+  border: 1px solid rgb(212 175 55 / 75%);
+  border-radius: 3px;
+  color: var(--gold);
+}
+
+.site-header nav a[href*="login"]::after,
+.site-header nav a[href*="log-in"]::after {
+  display: none;
+}
+
+.site-header nav a[href*="login"]:hover,
+.site-header nav a[href*="login"]:focus-visible,
+.site-header nav a[href*="log-in"]:hover,
+.site-header nav a[href*="log-in"]:focus-visible {
+  background: var(--gold);
+  color: var(--charcoal);
+}
+
+/* Elegant photo treatment; no section dividers */
+.image-section {
+  background: var(--charcoal);
+}
+
+.image-section + .image-section {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.section-image {
+  object-position: center;
+}
+
+.image-section::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgb(10 10 10 / 82%) 0%,
+      rgb(10 10 10 / 61%) 43%,
+      rgb(10 10 10 / 18%) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgb(10 10 10 / 16%) 0%,
+      transparent 35%
+    );
+}
+
+.eyebrow {
+  margin-bottom: 18px;
+  color: var(--gold);
+  letter-spacing: 0.22em;
+}
+
+.image-section h1,
+.image-section h2 {
+  max-width: 760px;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.section-content > p:not(.eyebrow),
+.service-list {
+  max-width: 540px;
+  color: #e3dfd6;
+}
+
+/* Confident, consistent buttons */
+.button {
+  min-height: 46px;
+  padding: 14px 22px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: var(--gold);
+  color: #18150d;
+  letter-spacing: 0.12em;
+}
+
+.button:hover,
+.button:focus-visible {
+  border-color: var(--gold-light);
+  background: transparent;
+  color: var(--gold-light);
+}
+
+/* Clean up the studio text panel */
+.studio-section .section-content {
+  border-left: 2px solid var(--gold);
+  background: rgb(18 18 18 / 42%);
+}
+
+/* Sharper footer finish */
+.site-footer {
+  border-top: 1px solid rgb(212 175 55 / 28%);
+  background: #151411;
+}
+
+.footer-brand {
+  letter-spacing: 0.02em;
+}
+
+.site-footer a:not(.footer-brand) {
+  transition: color 160ms ease;
+}
+
+.site-footer a:hover {
+  color: var(--gold-light);
+}
+
+/* Mobile spacing and navigation */
+@media (max-width: 720px) {
+  .site-header {
+    padding-inline: 14px;
+  }
+
+  .site-header nav {
+    gap: 2px 15px;
+  }
+
+  .site-header nav a {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .image-section {
+    padding-right: 7%;
+    padding-left: 7%;
+  }
+
+  .studio-section .section-content {
+    background: rgb(18 18 18 / 52%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header nav a::after {
+    transition: none;
+  }
+}
